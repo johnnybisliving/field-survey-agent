@@ -1,0 +1,14 @@
+# Core agent stack (recommended path)
+pydantic-ai>=0.0.14
+xai-sdk>=1.0.0
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+
+# Web data for agents
+firecrawl-py>=1.0.0
+
+# Optional multi-model routing & budgets
+litellm>=1.40.0
+
+# Optional utilities
+httpx>=0.27.0
