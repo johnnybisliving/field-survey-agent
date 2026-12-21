@@ -1,7 +1,7 @@
 """
 Field Survey / Closed-Loop Invention Agent
 ===========================================
-Uses Pydantic AI + official xAI SDK.
+Uses Pydantic AI + native xAI support.
 
 Optional tools:
 - Firecrawl for web research
@@ -19,7 +19,6 @@ from typing import Literal
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent, RunContext
-from pydantic_ai.models.openai import OpenAIModel
 
 load_dotenv()
 
@@ -94,16 +93,10 @@ async def research_web(ctx: RunContext[None], query: str) -> str:
 # ---------------------------------------------------------------------------
 # Agent
 # ---------------------------------------------------------------------------
-# Pydantic AI supports xAI via the OpenAI-compatible interface
-model = OpenAIModel(
-    "grok-4.7",
-    base_url="https://api.x.ai/v1",
-    api_key=os.getenv("XAI_API_KEY"),
-)
-
+# Uses native xAI support (reads XAI_API_KEY from environment)
 agent = Agent(
-    model=model,
-    result_type=SurveyFinding,
+    "xai:grok-4.7",
+    output_type=SurveyFinding,
     system_prompt=(
         "You are a precise field-survey and engineering assistant for closed-loop "
         "invention and field work. Use tools to log observations, recommend actions, "
@@ -130,9 +123,9 @@ async def main():
     )
 
     print("\n=== Structured Result ===")
-    print(result.data.model_dump_json(indent=2))
+    print(result.output.model_dump_json(indent=2))
     print("\n=== Usage ===")
-    print(result.usage())
+    print(result.usage)
 
 
 if __name__ == "__main__":
